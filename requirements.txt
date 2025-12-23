@@ -1,0 +1,68 @@
+############################################################
+# Phase 1 Billing System Dependencies
+# Run:  pip install -r requirements.txt
+############################################################
+
+# Core / Packaging (optional to pin, can remove if desired)
+setuptools==69.0.3
+wheel==0.42.0
+pip==24.0
+
+# Database
+pymongo==4.5.0
+
+# Environment Variables
+python-dotenv==1.0.0
+
+# PDF Generation
+reportlab==4.1.0
+
+# GUI (CustomTkinter for modern UI; pillow for future image/PDF needs)
+customtkinter==5.2.2
+pillow==10.2.0
+# Removed 'tk' (not required; Tkinter ships with Python)
+# ttkthemes optional; keep if legacy windows still needed
+ttkthemes==3.2.2
+
+# Security / Auth
+bcrypt==4.1.2
+
+# Email (using built-in smtplib; secure-smtplib not required)
+# secure-smtplib removed; standard library suffices
+
+# Data Processing (not strictly needed in Phase 1; keep if analytics expansion planned)
+pandas==2.1.4
+numpy==1.26.3
+
+# Testing
+pytest==7.4.3
+
+# Development Tools (optional; exclude in production deploy)
+black==23.12.1
+flake8==7.0.0
+
+# Additional Utilities (dateutil used for robust time handling)
+python-dateutil==2.8.2
+six==1.16.0
+typing-extensions==4.9.0
+
+############################################################
+# Install hints:
+# If CustomTkinter import fails:
+#   pip install customtkinter bcrypt
+# If MongoDB driver issue:
+#   pip install --upgrade pymongo
+# To trim unused dev deps remove Development Tools section.
+############################################################
+# Quick Start (added)
+# 1. python -m venv .venv
+# 2. .venv\Scripts\activate
+# 3. python -m pip install --upgrade pip
+# 4. pip install -r requirements.txt
+# 5. Create .env with: MONGO_URI=mongodb://localhost:27017 ; APP_ENV=dev
+# 6. Run app: python main.py   (adjust if different entrypoint)
+# 7. Run tests: pytest
+############################################################
+# Single-window pattern:
+# Convert all CTkToplevel pages to CTkFrame and mount inside main.py
+############################################################
